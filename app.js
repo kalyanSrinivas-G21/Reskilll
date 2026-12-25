@@ -1,8 +1,8 @@
 /* ==========================================================================
    Reskilll Certificate Verification & QR Recognition Engine
-   Recognizes QR Unique IDs (RSK-2026-ML-001 / 002), certificate Student IDs
-   (VFMQ-13BP-45BN / EKQL-07R1-FFXU), hash fragments, or path aliases.
-   Triggers a lightweight completion confetti burst on valid load.
+   Accesses a single verified certificate ONLY when a valid QR Unique ID or
+   exact certificate Student ID is supplied via the scanned QR URL.
+   Does NOT expose other students, default certificates, or example IDs.
    ========================================================================== */
 
 (function () {
@@ -24,8 +24,6 @@
       status: "Completed",
       certificatePath: "/assets/kalyan-certificate.png",
       downloadName: "kalyan-certificate.png",
-      qrPath: "/qr-kalyan.png",
-      aliases: ["kalyan", "kalyansrinivas", "gurugubelli", "001", "1", "vfmq13bp45bn"],
     },
     "RSK-2026-ML-002": {
       id: "RSK-2026-ML-002",
@@ -42,44 +40,34 @@
       status: "Completed",
       certificatePath: "/assets/yesubabu-certificate.png",
       downloadName: "yesubabu-certificate.png",
-      qrPath: "/qr-yesubabu.png",
-      aliases: ["yesubabu", "veramalla", "002", "2", "ekql07r1ffxu"],
     },
   });
 
-  const DEFAULT_ID = "RSK-2026-ML-001";
-
   function resolveRecord(rawInput) {
     if (!rawInput) return null;
-    const normalized = String(rawInput).trim().toUpperCase();
-    if (!normalized) return null;
+    const compact = String(rawInput).trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
+    if (!compact) return null;
 
-    if (Object.prototype.hasOwnProperty.call(RECORDS, normalized)) {
-      return RECORDS[normalized];
-    }
-
-    const compact = normalized.toLowerCase().replace(/[^a-z0-9]/g, "");
     for (const record of Object.values(RECORDS)) {
-      if (record.id.toLowerCase().replace(/[^a-z0-9]/g, "") === compact) return record;
-      if (record.studentId.toLowerCase().replace(/[^a-z0-9]/g, "") === compact) return record;
-      if (record.aliases.includes(compact)) return record;
+      if (record.id.replace(/[^A-Z0-9]/g, "") === compact) return record;
+      if (record.studentId.replace(/[^A-Z0-9]/g, "") === compact) return record;
     }
     return null;
   }
 
   function extractQueryIdentifier() {
     const params = new URLSearchParams(window.location.search);
-    const paramVal = params.get("id") || params.get("cert") || params.get("user") || params.get("uid");
+    const paramVal = params.get("id") || params.get("cert") || params.get("uid") || params.get("user");
     if (paramVal) return paramVal;
+
+    const hashVal = window.location.hash.replace(/^#\/?/, "");
+    if (hashVal && resolveRecord(hashVal)) {
+      return hashVal;
+    }
 
     const pathSlug = window.location.pathname.replace(/^\/+|\/+$/g, "").split("/").pop();
     if (pathSlug && pathSlug !== "index.html" && pathSlug !== "verify.html" && pathSlug !== "verify" && resolveRecord(pathSlug)) {
       return pathSlug;
-    }
-
-    const hashSlug = window.location.hash.replace(/^#\/?/, "");
-    if (hashSlug && resolveRecord(hashSlug)) {
-      return hashSlug;
     }
 
     return null;
@@ -90,15 +78,49 @@
     if (el) el.textContent = value;
   }
 
-  function renderRecord(record, options) {
-    const opts = options || {};
+  function showLockedState(hasInvalidParam) {
+    const locked = document.getElementById("locked-state");
+    const verified = document.getElementById("verified-content");
+    const lockedMsg = document.getElementById("locked-message");
+    const certImg = document.getElementById("certificate-image");
+
+    if (verified) verified.hidden = true;
+    if (locked) locked.hidden = false;
+    if (certImg) certImg.removeAttribute("src");
+
+    if (lockedMsg && hasInvalidParam) {
+      lockedMsg.textContent =
+        "The QR code link could not be verified. Please scan an official QR code issued on the certificate.";
+    }
+
+    document.title = "Reskilll — QR Verification Required";
+  }
+
+  function renderRecord(record) {
+    const locked = document.getElementById("locked-state");
+    const verified = document.getElementById("verified-content");
+    if (locked) locked.hidden = true;
+    if (verified) verified.hidden = false;
+
+    const navDetails = document.getElementById("nav-details");
+    const navCert = document.getElementById("nav-certificate");
+    const headerDownload = document.getElementById("header-download-btn");
+    const headerHome = document.getElementById("header-home-btn");
+    const footerCert = document.getElementById("footer-cert-link");
+
+    if (navDetails) navDetails.hidden = false;
+    if (navCert) navCert.hidden = false;
+    if (headerDownload) headerDownload.hidden = false;
+    if (headerHome) headerHome.hidden = true;
+    if (footerCert) footerCert.hidden = false;
+
     document.title = `${record.fullName} — Reskilll Certificate Verification`;
 
     const metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc) {
       metaDesc.setAttribute(
         "content",
-        `Verified Reskilll internship certificate for ${record.fullName} (${record.project}, ${record.domain}, ${record.period}, Student ID: ${record.studentId}).`
+        `Verified Reskilll internship certificate for ${record.fullName}.`
       );
     }
 
@@ -128,27 +150,13 @@
     const certImg = document.getElementById("certificate-image");
     if (certImg) {
       certImg.src = record.certificatePath;
-      certImg.alt = `Internship completion certificate for ${record.fullName} — ${record.project} under ${record.domain}, ${record.period} (Student ID: ${record.studentId})`;
+      certImg.alt = `Internship completion certificate for ${record.fullName} — ${record.project} under ${record.domain}, ${record.period}`;
     }
 
     document.querySelectorAll("[data-download-cert]").forEach((anchor) => {
       anchor.setAttribute("href", record.certificatePath);
       anchor.setAttribute("download", record.downloadName);
     });
-
-    document.querySelectorAll("[data-qr-card]").forEach((card) => {
-      card.classList.toggle("is-active", card.getAttribute("data-qr-card") === record.id);
-    });
-
-    const input = document.getElementById("id-input");
-    if (input && !opts.preserveInput) {
-      input.value = record.id;
-    }
-
-    const banner = document.getElementById("not-found-banner");
-    if (banner && !opts.keepAlert) {
-      banner.hidden = true;
-    }
   }
 
   /* ------------------------------------------------------------------------
@@ -245,49 +253,16 @@
   }
 
   /* ------------------------------------------------------------------------
-     Initial Boot & Interactive ID Lookup
+     Boot: strictly require a valid QR UID or exact Student ID
      ------------------------------------------------------------------------ */
   const rawQuery = extractQueryIdentifier();
   const matched = rawQuery ? resolveRecord(rawQuery) : null;
 
-  if (rawQuery && !matched) {
-    renderRecord(RECORDS[DEFAULT_ID], { preserveInput: true, keepAlert: true });
-    const banner = document.getElementById("not-found-banner");
-    const bannerText = document.getElementById("not-found-text");
-    if (banner && bannerText) {
-      bannerText.textContent = `"${rawQuery}" was not found. Showing the default record instead.`;
-      banner.hidden = false;
-    }
-  } else {
-    renderRecord(matched || RECORDS[DEFAULT_ID]);
-    launchCelebration();
+  if (!matched) {
+    showLockedState(Boolean(rawQuery));
+    return;
   }
 
-  const form = document.getElementById("id-lookup-form");
-  const input = document.getElementById("id-input");
-  const feedback = document.getElementById("lookup-feedback");
-
-  if (form && input && feedback) {
-    form.addEventListener("submit", (event) => {
-      event.preventDefault();
-      const query = input.value.trim();
-      const found = resolveRecord(query);
-
-      if (!found) {
-        feedback.textContent = `No record found for "${query || "empty ID"}". Try RSK-2026-ML-001, RSK-2026-ML-002, VFMQ-13BP-45BN, or EKQL-07R1-FFXU.`;
-        feedback.classList.add("is-error");
-        feedback.hidden = false;
-        return;
-      }
-
-      feedback.textContent = `Verified ${found.id} (${found.studentId}) — showing ${found.fullName}.`;
-      feedback.classList.remove("is-error");
-      feedback.hidden = false;
-
-      window.history.replaceState({}, "", `/verify.html?id=${encodeURIComponent(found.id)}`);
-      renderRecord(found);
-      window.scrollTo({ top: 0, behavior: "smooth" });
-      launchCelebration();
-    });
-  }
+  renderRecord(matched);
+  launchCelebration();
 })();

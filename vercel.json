@@ -1,8 +1,6 @@
 {
   "rewrites": [
     { "source": "/verify", "destination": "/verify.html" },
-    { "source": "/verify/:id", "destination": "/verify.html" },
-    { "source": "/kalyan", "destination": "/verify.html" },
-    { "source": "/yesubabu", "destination": "/verify.html" }
+    { "source": "/verify/:id", "destination": "/verify.html" }
   ]
 }

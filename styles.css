@@ -1178,6 +1178,85 @@ a {
   text-align: center;
 }
 
+/* Locked State (Verification Page without valid QR scan) */
+.locked-section {
+  position: relative;
+  overflow: hidden;
+  min-height: calc(100vh - 180px);
+  display: flex;
+  align-items: center;
+  background: radial-gradient(
+    ellipse 100% 85% at 50% 10%,
+    #ffffff 0%,
+    #f3f2ed 40%,
+    #e8e6df 76%,
+    #ddd9d0 100%
+  );
+  padding: clamp(3rem, 8vw, 6rem) 0;
+}
+
+.locked-card {
+  max-width: 620px;
+  margin: 0 auto;
+  text-align: center;
+  background-color: var(--white);
+  border: 1.5px solid var(--line-dark);
+  border-top: 4px solid var(--amber);
+  border-radius: var(--radius-2xl);
+  padding: clamp(2rem, 5vw, 3rem) clamp(1.5rem, 4vw, 2.5rem);
+  box-shadow: var(--shadow-card-hover);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.locked-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--amber-soft);
+  color: var(--ink);
+  border: 1.5px solid rgba(200, 146, 10, 0.35);
+  margin-bottom: 1.25rem;
+}
+
+.locked-desc {
+  margin: 0.9rem 0 0;
+  max-width: 46ch;
+  font-size: 1rem;
+  color: var(--ink-mute);
+}
+
+.locked-actions {
+  margin-top: 1.75rem;
+}
+
+/* Home CTA Footer Band (no direct links to certificates) */
+.home-cta-band {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  padding-bottom: 3rem;
+}
+
+.footer-actions-cta {
+  margin-top: 0;
+}
+
+.site-footer-compact {
+  padding: 2rem 0;
+}
+
+.footer-bottom-solo {
+  padding-top: 0;
+  border-top: none;
+}
+
 /* Home Responsive Rules */
 @media (max-width: 1024px) {
   .domains-grid,
