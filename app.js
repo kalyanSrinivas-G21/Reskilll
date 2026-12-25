@@ -1,20 +1,18 @@
 /* ==========================================================================
    Reskilll Certificate Verification & QR Recognition Engine
-   Accesses a single verified certificate ONLY when a valid QR Unique ID or
-   exact certificate Student ID is supplied via the scanned QR URL.
-   Does NOT expose other students, default certificates, or example IDs.
+   Accesses a single verified certificate ONLY when a valid Certificate ID
+   is supplied via the scanned QR URL.
    ========================================================================== */
 
 (function () {
   "use strict";
 
   const RECORDS = Object.freeze({
-    "RSK-2026-ML-001": {
-      id: "RSK-2026-ML-001",
-      studentId: "VFMQ-13BP-45BN",
-      nameLine1: "Gurugubelli",
-      nameLine2: "Kalyan Srinivas",
-      fullName: "Gurugubelli Kalyan Srinivas",
+    "VFMQ-13BP-45BN": {
+      id: "VFMQ-13BP-45BN",
+      nameLine1: "GURUGUBELLI",
+      nameLine2: "KALYAN SRINIVAS",
+      fullName: "GURUGUBELLI KALYAN SRINIVAS",
       domain: "Machine Learning",
       domainCode: "ML",
       project: "Product Recommendation System",
@@ -25,12 +23,11 @@
       certificatePath: "/assets/kalyan-certificate.png",
       downloadName: "kalyan-certificate.png",
     },
-    "RSK-2026-ML-002": {
-      id: "RSK-2026-ML-002",
-      studentId: "EKQL-07R1-FFXU",
-      nameLine1: "Veramalla",
-      nameLine2: "Yesubabu",
-      fullName: "Veramalla Yesubabu",
+    "EKQL-07R1-FFXU": {
+      id: "EKQL-07R1-FFXU",
+      nameLine1: "VEERAMALLA",
+      nameLine2: "YESUBABU",
+      fullName: "VEERAMALLA YESUBABU",
       domain: "Machine Learning",
       domainCode: "ML",
       project: "Product Recommendation System",
@@ -50,7 +47,6 @@
 
     for (const record of Object.values(RECORDS)) {
       if (record.id.replace(/[^A-Z0-9]/g, "") === compact) return record;
-      if (record.studentId.replace(/[^A-Z0-9]/g, "") === compact) return record;
     }
     return null;
   }
@@ -140,7 +136,6 @@
     setText("detail-period", record.period);
     setText("detail-duration", record.duration);
     setText("detail-id", record.id);
-    setText("detail-student-id", `Student ID: ${record.studentId}`);
     setText("detail-status", record.status);
 
     setText("cert-file-label", record.certificatePath.replace(/^\//, ""));
@@ -253,7 +248,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     Boot: strictly require a valid QR UID or exact Student ID
+     Boot: strictly require a valid Certificate ID from the scanned QR code
      ------------------------------------------------------------------------ */
   const rawQuery = extractQueryIdentifier();
   const matched = rawQuery ? resolveRecord(rawQuery) : null;

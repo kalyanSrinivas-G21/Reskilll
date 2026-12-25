@@ -7,10 +7,10 @@ Two-page static website sharing the same high-contrast industrial-editorial desi
 
 ## Verified Records
 
-| # | Student Name | QR Unique ID | Certificate Student ID | Certificate File | QR Code |
+| # | Student Name | ID | Certificate File | QR Code | Encoded URL |
 | --- | --- | --- | --- | --- | --- |
-| 1 | Gurugubelli Kalyan Srinivas | `RSK-2026-ML-001` | `VFMQ-13BP-45BN` | `assets/kalyan-certificate.png` | `qr-kalyan.png` |
-| 2 | Veramalla Yesubabu | `RSK-2026-ML-002` | `EKQL-07R1-FFXU` | `assets/yesubabu-certificate.png` | `qr-yesubabu.png` |
+| 1 | GURUGUBELLI KALYAN SRINIVAS | `VFMQ-13BP-45BN` | `assets/kalyan-certificate.png` | `qr-kalyan.png` | `https://reskilll.vercel.app/?id=VFMQ-13BP-45BN` |
+| 2 | VEERAMALLA YESUBABU | `EKQL-07R1-FFXU` | `assets/yesubabu-certificate.png` | `qr-yesubabu.png` | `https://reskilll.vercel.app/?id=EKQL-07R1-FFXU` |
 
 ## Security Note
 
