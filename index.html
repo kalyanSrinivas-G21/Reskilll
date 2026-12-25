@@ -3,8 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Internship completion showcase for Gurugubelli Kalyan Srinivas — Machine Learning, November to December 2026.">
-  <title>Gurugubelli Kalyan Srinivas — Internship Completion</title>
+  <meta name="description" content="Explore Reskilll project-based internships across Machine Learning, Data Science, Full-Stack Web, Mobile, Cloud, and Emerging Tech—domains, cohort periods, application steps, selection criteria, and certificate verification.">
+  <title>Reskilll — Internship Portal &amp; Verification</title>
+  <!-- Instant redirect when a QR code URL (?id=...) hits the home page -->
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      if (params.has("id") || params.has("cert") || params.has("uid") || params.has("user")) {
+        window.location.replace("verify.html" + window.location.search + window.location.hash);
+      }
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Chakra+Petch:wght@500;600;700&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
@@ -13,42 +22,34 @@
 <body id="top">
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
-  <!-- Sticky Frosted-Glass Navigation Bar -->
+  <!-- Sticky Frosted-Glass Header -->
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="#top" aria-label="Gurugubelli Kalyan Srinivas home">
+      <a class="brand" href="index.html" aria-label="Reskilll Internships home">
         <span class="brand-mark" aria-hidden="true"></span>
         <span class="brand-text">
-          <span class="brand-top">KALYAN SRINIVAS</span>
-          <span class="brand-sub">INTERNSHIP &middot; 2026</span>
+          <span class="brand-top">RESKILLL</span>
+          <span class="brand-sub">INTERNSHIPS &middot; 2026</span>
         </span>
       </a>
 
       <nav class="site-nav" aria-label="Primary">
-        <a href="#overview">Overview</a>
-        <a href="#details">Details</a>
-        <a href="#certificate">Certificate</a>
-        <a href="#verify">QR Access</a>
+        <a href="#domains">Domains</a>
+        <a href="#periods">Periods</a>
+        <a href="#apply">How to Apply</a>
+        <a href="#selection">Selection</a>
+        <a href="#faq">FAQ</a>
       </nav>
 
-      <a
-        class="btn btn-dark btn-sm"
-        href="assets/internship-certificate.png"
-        download="internship-certificate.png"
-      >
-        <svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-          <polyline points="7 10 12 15 17 10" />
-          <line x1="12" y1="15" x2="12" y2="3" />
-        </svg>
-        <span>Download</span>
+      <a class="btn btn-dark btn-sm" href="verify.html">
+        <span>Verify Certificate</span>
       </a>
     </div>
   </header>
 
   <main id="main-content">
     <!-- Hero Band: Warm Radial Paper + Technical Reticle -->
-    <section id="overview" class="hero" aria-labelledby="student-name">
+    <section class="hero" aria-labelledby="home-title">
       <div class="grid-overlay" aria-hidden="true"></div>
       <svg class="hero-reticle" viewBox="0 0 1200 560" fill="none" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
         <circle cx="600" cy="250" r="220" stroke="currentColor" stroke-width="1" stroke-dasharray="4 6" opacity="0.22" />
@@ -70,29 +71,29 @@
       <div class="container hero-inner">
         <div class="hero-corners" aria-hidden="true">
           <div class="corner-note corner-left">
-            <span>DOMAIN // ML</span>
-            <span>TRACK // APPLIED</span>
+            <span>FORMAT // PROJECT-LED</span>
+            <span>COHORT // 4 WEEKS</span>
           </div>
           <div class="corner-note corner-right">
-            <span>INTERNSHIP</span>
-            <span>COMPLETION</span>
-            <span>RECORD 2026</span>
+            <span>OPEN TO</span>
+            <span>STUDENTS &amp;</span>
+            <span>BUILDERS</span>
           </div>
         </div>
 
         <div class="hero-center">
-          <span class="status-badge" aria-label="Internship status: Completed">
-            <span class="status-dot" aria-hidden="true"></span>
-            Completed
-          </span>
+          <p class="eyebrow eyebrow-pill">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            Developer Internships &amp; Cohorts
+          </p>
 
-          <h1 id="student-name" class="hero-title">
-            <span class="hero-title-line">Gurugubelli</span>
-            <span class="hero-title-line hero-title-accent">Kalyan Srinivas</span>
+          <h1 id="home-title" class="hero-title hero-title-home">
+            <span class="hero-title-line">Build Real Skills.</span>
+            <span class="hero-title-line hero-title-accent">Ship Your Proof.</span>
           </h1>
 
-          <p class="hero-tagline">
-            <span class="tagline-highlight">Machine Learning</span> Internship &middot; November to December 2026
+          <p class="hero-tagline hero-tagline-home">
+            Project-based <span class="tagline-highlight">tech internships</span> and hackathon-led cohorts designed to take students from fundamentals to deployed prototypes.
           </p>
 
           <div class="hero-signal" aria-hidden="true">
@@ -103,45 +104,39 @@
         </div>
 
         <div class="hero-actions">
-          <a class="btn btn-outline" href="#certificate">
-            <span>View Certificate</span>
+          <a class="btn btn-outline" href="#domains">
+            <span>Explore Domains</span>
           </a>
 
           <div class="hero-stat-pill">
-            <span class="stat-pill-label">Period</span>
+            <span class="stat-pill-label">Cycle</span>
             <span class="stat-pill-divider" aria-hidden="true"></span>
-            <span class="stat-pill-value">Nov &ndash; Dec 2026</span>
+            <span class="stat-pill-value">4-Week Sprints</span>
           </div>
 
-          <a
-            class="btn btn-dark"
-            href="assets/internship-certificate.png"
-            download="internship-certificate.png"
-          >
-            <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-              <polyline points="7 10 12 15 17 10" />
-              <line x1="12" y1="15" x2="12" y2="3" />
-            </svg>
-            <span>Download Image</span>
+          <a class="btn btn-dark" href="verify.html">
+            <span>Verify Certificate</span>
           </a>
         </div>
       </div>
     </section>
 
-    <!-- Amber Gold Highlight Band: Internship Information Card -->
-    <section id="details" class="band-amber" aria-labelledby="details-heading">
+    <!-- Pure White Band: Available Internship Domains -->
+    <section id="domains" class="band-white" aria-labelledby="domains-heading">
       <div class="container">
         <div class="section-head">
-          <p class="eyebrow eyebrow-on-amber">
-            <span class="eyebrow-dot eyebrow-dot-dark" aria-hidden="true"></span>
-            Internship Summary
+          <p class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            Available Tracks
           </p>
-          <h2 id="details-heading" class="section-title">Key Details</h2>
+          <h2 id="domains-heading" class="section-title">Internship Domains</h2>
+          <p class="section-desc">
+            Cohorts and partner challenges span high-demand engineering disciplines. Exact active tracks vary by edition and sponsoring partner.
+          </p>
         </div>
 
-        <dl class="details-grid">
-          <div class="detail-card">
+        <div class="domains-grid">
+          <article class="domain-card">
             <span class="card-index" aria-hidden="true">01</span>
             <div class="card-icon" aria-hidden="true">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -150,173 +145,376 @@
                 <path d="M9 2v2M15 2v2M9 20v2M15 20v2M2 9h2M2 15h2M20 9h2M20 15h2" />
               </svg>
             </div>
-            <dt class="detail-label">Domain</dt>
-            <dd class="detail-value">Machine Learning</dd>
-            <span class="card-bar" aria-hidden="true"></span>
-          </div>
+            <h3 class="card-title">Machine Learning &amp; AI</h3>
+            <p class="card-desc">
+              Design recommendation systems, classification models, NLP workflows, and practical generative AI prototypes.
+            </p>
+            <div class="tag-row">
+              <span class="micro-tag">RecSys</span>
+              <span class="micro-tag">NLP</span>
+              <span class="micro-tag">GenAI</span>
+            </div>
+          </article>
 
-          <div class="detail-card">
+          <article class="domain-card">
             <span class="card-index" aria-hidden="true">02</span>
             <div class="card-icon" aria-hidden="true">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3" y="4" width="18" height="18" rx="2" />
-                <line x1="16" y1="2" x2="16" y2="6" />
-                <line x1="8" y1="2" x2="8" y2="6" />
-                <line x1="3" y1="10" x2="21" y2="10" />
+                <line x1="18" y1="20" x2="18" y2="10" />
+                <line x1="12" y1="20" x2="12" y2="4" />
+                <line x1="6" y1="20" x2="6" y2="14" />
               </svg>
             </div>
-            <dt class="detail-label">Internship Period</dt>
-            <dd class="detail-value">November to December 2026</dd>
-            <span class="card-bar" aria-hidden="true"></span>
-          </div>
+            <h3 class="card-title">Data Science &amp; Vision</h3>
+            <p class="card-desc">
+              Analyze real-world datasets, forecast time series, and build computer vision pipelines including OCR and detection.
+            </p>
+            <div class="tag-row">
+              <span class="micro-tag">Analytics</span>
+              <span class="micro-tag">Time Series</span>
+              <span class="micro-tag">OCR</span>
+            </div>
+          </article>
 
-          <div class="detail-card">
+          <article class="domain-card">
             <span class="card-index" aria-hidden="true">03</span>
-            <div class="card-icon card-icon-green" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
-                <polyline points="22 4 12 14.01 9 11.01" />
+            <div class="card-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="16 18 22 12 16 6" />
+                <polyline points="8 6 2 12 8 18" />
               </svg>
             </div>
-            <dt class="detail-label">Status</dt>
-            <dd class="detail-value">
-              <span class="status-badge status-badge-inline">
-                <span class="status-dot" aria-hidden="true"></span>
-                Completed
-              </span>
-            </dd>
-            <span class="card-bar" aria-hidden="true"></span>
-          </div>
-        </dl>
+            <h3 class="card-title">Full-Stack Web Development</h3>
+            <p class="card-desc">
+              Build responsive front-end interfaces, RESTful APIs, database schemas, and production-ready web applications.
+            </p>
+            <div class="tag-row">
+              <span class="micro-tag">HTML / CSS</span>
+              <span class="micro-tag">React</span>
+              <span class="micro-tag">APIs</span>
+            </div>
+          </article>
+
+          <article class="domain-card">
+            <span class="card-index" aria-hidden="true">04</span>
+            <div class="card-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="5" y="2" width="14" height="20" rx="2" />
+                <line x1="12" y1="18" x2="12.01" y2="18" />
+              </svg>
+            </div>
+            <h3 class="card-title">Mobile App Development</h3>
+            <p class="card-desc">
+              Ship Android and cross-platform mobile apps focused on performance, clean navigation, and live backend integrations.
+            </p>
+            <div class="tag-row">
+              <span class="micro-tag">Android</span>
+              <span class="micro-tag">Kotlin</span>
+              <span class="micro-tag">Mobile UX</span>
+            </div>
+          </article>
+
+          <article class="domain-card">
+            <span class="card-index" aria-hidden="true">05</span>
+            <div class="card-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z" />
+              </svg>
+            </div>
+            <h3 class="card-title">Cloud &amp; DevOps</h3>
+            <p class="card-desc">
+              Configure cloud services, automate CI/CD pipelines, containerize builds, and practice reliable deployment workflows.
+            </p>
+            <div class="tag-row">
+              <span class="micro-tag">AWS / Azure</span>
+              <span class="micro-tag">CI/CD</span>
+              <span class="micro-tag">Cloud</span>
+            </div>
+          </article>
+
+          <article class="domain-card">
+            <span class="card-index" aria-hidden="true">06</span>
+            <div class="card-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="12 2 2 7 12 12 22 7 12 2" />
+                <polyline points="2 17 12 22 22 17" />
+                <polyline points="2 12 12 17 22 12" />
+              </svg>
+            </div>
+            <h3 class="card-title">Emerging Tech &amp; Coding</h3>
+            <p class="card-desc">
+              Explore specialized tracks covering competitive programming, automation (RPA), AR/VR experiences, and Web3 builds.
+            </p>
+            <div class="tag-row">
+              <span class="micro-tag">DSA</span>
+              <span class="micro-tag">RPA</span>
+              <span class="micro-tag">AR / VR</span>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
 
-    <!-- Warm Paper Band: Full-Resolution Certificate Showcase -->
-    <section id="certificate" class="band-paper" aria-labelledby="certificate-heading">
-      <div class="grid-overlay grid-overlay-soft" aria-hidden="true"></div>
+    <!-- Amber Gold Band: Internship Periods & Cohort Structure -->
+    <section id="periods" class="band-amber" aria-labelledby="periods-heading">
       <div class="container">
-        <div class="certificate-head">
-          <div>
-            <p class="eyebrow">
-              <span class="eyebrow-dot" aria-hidden="true"></span>
-              Official Document
-            </p>
-            <h2 id="certificate-heading" class="section-title">Internship Certificate</h2>
-            <p class="section-desc">
-              Displayed at full proportions without cropping or distortion. Save the original file below.
-            </p>
-          </div>
-
-          <a
-            class="btn btn-dark"
-            href="assets/internship-certificate.png"
-            download="internship-certificate.png"
-          >
-            <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-              <polyline points="7 10 12 15 17 10" />
-              <line x1="12" y1="15" x2="12" y2="3" />
-            </svg>
-            <span>Download Image</span>
-          </a>
+        <div class="section-head">
+          <p class="eyebrow eyebrow-on-amber">
+            <span class="eyebrow-dot eyebrow-dot-dark" aria-hidden="true"></span>
+            Schedule &amp; Format
+          </p>
+          <h2 id="periods-heading" class="section-title">Periods &amp; Cohort Structure</h2>
+          <p class="section-desc section-desc-on-amber">
+            Programs typically run as focused 3–4 week project cycles or partner-sponsored hackathon pipelines throughout the year.
+          </p>
         </div>
 
-        <figure class="certificate-card">
-          <div class="certificate-chrome">
-            <span class="chrome-file">
-              <span class="chrome-dot" aria-hidden="true"></span>
-              assets/internship-certificate.png
-            </span>
-            <span class="chrome-status">
-              <span class="status-dot" aria-hidden="true"></span>
-              Completed
-            </span>
+        <div class="periods-grid">
+          <article class="detail-card period-card">
+            <span class="card-index" aria-hidden="true">01</span>
+            <p class="detail-label">Typical Duration</p>
+            <p class="period-figure">4 Weeks</p>
+            <p class="card-desc">
+              Structured learning-to-execution sprint moving from problem briefing and mentor checkpoints to a final demo submission.
+            </p>
+            <span class="card-bar" aria-hidden="true"></span>
+          </article>
+
+          <article class="detail-card period-card">
+            <span class="card-index" aria-hidden="true">02</span>
+            <p class="detail-label">Program Mode</p>
+            <p class="period-figure">Online / Hybrid</p>
+            <p class="card-desc">
+              Remote-friendly cohort builds paired with mentor reviews, repository submissions, and partner-led hackathon sprints.
+            </p>
+            <span class="card-bar" aria-hidden="true"></span>
+          </article>
+
+          <article class="detail-card period-card">
+            <span class="card-index" aria-hidden="true">03</span>
+            <p class="detail-label">Cohort Windows</p>
+            <p class="period-figure">Rolling Cycles</p>
+            <p class="card-desc">
+              New editions open periodically across academic semesters (for example, recent cohorts such as <strong>Nov &ndash; Dec 2026</strong>).
+            </p>
+            <span class="card-bar" aria-hidden="true"></span>
+          </article>
+        </div>
+
+        <div class="cohort-note">
+          <span>Exact registration dates, partner problem statements, and track eligibility are announced per edition on</span>
+          <a href="https://reskilll.com" target="_blank" rel="noopener noreferrer">reskilll.com &nearr;</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Warm Paper Band: Step-by-Step Application Process -->
+    <section id="apply" class="band-paper" aria-labelledby="apply-heading">
+      <div class="grid-overlay grid-overlay-soft" aria-hidden="true"></div>
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            Applicant Roadmap
+          </p>
+          <h2 id="apply-heading" class="section-title">Steps to Apply</h2>
+          <p class="section-desc">
+            Whether joining a structured cohort or a partner-sponsored hackathon pipeline, follow these four steps to get started.
+          </p>
+        </div>
+
+        <ol class="steps-grid">
+          <li class="step-card">
+            <span class="step-num" aria-hidden="true">01</span>
+            <h3 class="card-title">Choose Your Domain</h3>
+            <p class="card-desc">
+              Browse active tracks and pick the domain that matches your technical foundation and career goals.
+            </p>
+          </li>
+
+          <li class="step-card">
+            <span class="step-num" aria-hidden="true">02</span>
+            <h3 class="card-title">Prepare Your Portfolio</h3>
+            <p class="card-desc">
+              Update your academic details, resume, and GitHub profile with relevant projects or coursework.
+            </p>
+          </li>
+
+          <li class="step-card">
+            <span class="step-num" aria-hidden="true">03</span>
+            <h3 class="card-title">Register &amp; Screen</h3>
+            <p class="card-desc">
+              Submit your application on the cohort or challenge portal and complete any initial skill screening or shortlisting.
+            </p>
+          </li>
+
+          <li class="step-card">
+            <span class="step-num" aria-hidden="true">04</span>
+            <h3 class="card-title">Build &amp; Submit Demo</h3>
+            <p class="card-desc">
+              Execute your assigned project under mentor guidance, document your code clearly, and submit before evaluation.
+            </p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Pure White Band: Selection & Evaluation Process -->
+    <section id="selection" class="band-white" aria-labelledby="selection-heading">
+      <div class="container">
+        <div class="selection-layout">
+          <div class="selection-intro">
+            <p class="eyebrow">
+              <span class="eyebrow-dot" aria-hidden="true"></span>
+              How Candidates Stand Out
+            </p>
+            <h2 id="selection-heading" class="section-title">Selection Process</h2>
+            <p class="section-desc">
+              Evaluation emphasizes practical execution over rote theory. Reviewers and partner teams look for working prototypes, consistent milestones, and clear engineering judgment.
+            </p>
+
+            <div class="pathway-box">
+              <h3 class="pathway-heading">Two Typical Entry Pathways</h3>
+              <ul class="pathway-list">
+                <li><strong>Structured Cohorts:</strong> Profile screening followed by a 3&ndash;4 week mentored project cycle and final milestone review.</li>
+                <li><strong>Partner Hackathons:</strong> Live problem-solving challenges where mentors observe execution and top performers advance to partner interviews.</li>
+              </ul>
+            </div>
           </div>
 
-          <div class="certificate-stage">
-            <img
-              src="assets/internship-certificate.png"
-              alt="Internship completion certificate for Gurugubelli Kalyan Srinivas in Machine Learning, November to December 2026"
-              class="certificate-image"
-            >
-          </div>
+          <div class="criteria-grid">
+            <article class="criteria-card">
+              <span class="criteria-badge">01</span>
+              <div>
+                <h3 class="card-title">Profile &amp; Skill Alignment</h3>
+                <p class="card-desc">Relevant tech-stack basics, GitHub activity, and past hands-on work matched to the chosen domain.</p>
+              </div>
+            </article>
 
-          <figcaption class="certificate-footer">
-            <span>Gurugubelli Kalyan Srinivas &middot; Machine Learning &middot; November to December 2026</span>
-            <a
-              class="text-download-link"
-              href="assets/internship-certificate.png"
-              download="internship-certificate.png"
-            >
-              Download Original File &rarr;
-            </a>
-          </figcaption>
-        </figure>
+            <article class="criteria-card">
+              <span class="criteria-badge">02</span>
+              <div>
+                <h3 class="card-title">Build Quality &amp; Execution</h3>
+                <p class="card-desc">Functional implementation, clean architecture, adaptability during feedback, and on-time milestone delivery.</p>
+              </div>
+            </article>
+
+            <article class="criteria-card">
+              <span class="criteria-badge">03</span>
+              <div>
+                <h3 class="card-title">Documentation &amp; Demo</h3>
+                <p class="card-desc">Clear problem framing, readable repository README, and concise demonstration of working outcomes.</p>
+              </div>
+            </article>
+
+            <article class="criteria-card">
+              <span class="criteria-badge criteria-badge-green">04</span>
+              <div>
+                <h3 class="card-title">Review &amp; Completion</h3>
+                <p class="card-desc">Final evaluation leads to completion certification with verifiable IDs, plus interview pathways on partner-backed editions.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Warm Paper Band: Accessible FAQ Accordion (Pure HTML details/summary) -->
+    <section id="faq" class="band-paper" aria-labelledby="faq-heading">
+      <div class="grid-overlay grid-overlay-soft" aria-hidden="true"></div>
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            Common Questions
+          </p>
+          <h2 id="faq-heading" class="section-title">FAQ</h2>
+        </div>
+
+        <div class="faq-card">
+          <details class="faq-item" open>
+            <summary>Who can apply for these internships?</summary>
+            <p>
+              Engineering students, recent graduates, and self-taught builders with foundational skills in their chosen domain can apply. Specific eligibility criteria depend on each cohort or sponsoring partner.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>How long does a typical internship cycle last?</summary>
+            <p>
+              Structured cohorts typically run for 3 to 4 weeks, guiding participants from onboarding and project scoping through mentorship checkpoints and final evaluation.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>How can someone verify a completed certificate?</summary>
+            <p>
+              Scan the QR code issued for the intern or enter their Unique ID (such as <code>RSK-2026-ML-001</code>) or Student ID on the <a href="verify.html">Certificate Verification Page</a>.
+            </p>
+          </details>
+
+          <details class="faq-item">
+            <summary>Where are upcoming cohorts and hackathons announced?</summary>
+            <p>
+              Visit the official <a href="https://reskilll.com" target="_blank" rel="noopener noreferrer">Reskilll platform</a> to browse open hackathons, partner challenges, and newly announced cohort editions.
+            </p>
+          </details>
+        </div>
       </div>
     </section>
   </main>
 
-  <!-- Pure Black Contrast Band & Footer: QR Code Access -->
+  <!-- Pure Black Verification CTA & Footer -->
   <footer id="verify" class="site-footer">
     <div class="footer-glow" aria-hidden="true"></div>
     <div class="container">
-      <div class="verify-grid">
-        <div class="verify-copy">
+      <div class="home-verify-grid">
+        <div>
           <p class="eyebrow eyebrow-on-dark">
             <span class="eyebrow-dot" aria-hidden="true"></span>
-            Direct Mobile Access
+            Credential Check
           </p>
-          <h2 class="footer-title">Scan to Open</h2>
+          <h2 class="footer-title">Verify a Certificate</h2>
           <p class="footer-desc">
-            Scan this high-resolution QR code with any phone camera to open this internship completion record directly on the web.
+            Already have a Reskilll QR code or Unique ID? Enter the ID below or open the verification portal to view and download the official certificate.
           </p>
-
           <div class="footer-actions">
-            <a
-              class="btn btn-amber"
-              href="assets/internship-certificate.png"
-              download="internship-certificate.png"
-            >
-              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                <polyline points="7 10 12 15 17 10" />
-                <line x1="12" y1="15" x2="12" y2="3" />
-              </svg>
-              <span>Download Image</span>
+            <a class="btn btn-amber" href="verify.html">
+              <span>Open Verification Page</span>
             </a>
-
-            <a
-              class="btn btn-outline-light"
-              href="qr-code.png"
-              download="qr-code.png"
-            >
-              <span>Download QR Code</span>
+            <a class="btn btn-outline-light" href="https://reskilll.com" target="_blank" rel="noopener noreferrer">
+              <span>Visit Reskilll.com &nearr;</span>
             </a>
           </div>
         </div>
 
-        <div class="qr-card">
-          <div class="qr-frame">
-            <img
-              src="qr-code.png"
-              alt="QR code encoding https://reskilll.vercel.app/"
-              class="qr-image"
-              width="216"
-              height="216"
-            >
-          </div>
-          <p class="qr-url">https://reskilll.vercel.app/</p>
-        </div>
+        <form class="home-lookup-card" action="verify.html" method="get" autocomplete="off">
+          <label for="home-id-input" class="lookup-card-label">Enter Unique ID or Student ID</label>
+          <input
+            id="home-id-input"
+            class="lookup-input lookup-input-full"
+            type="text"
+            name="id"
+            placeholder="e.g. RSK-2026-ML-001"
+            spellcheck="false"
+            required
+          >
+          <button type="submit" class="btn btn-amber btn-full">Verify Certificate &rarr;</button>
+          <p class="lookup-card-hint">
+            Or scan an issued QR code directly with your phone camera.
+          </p>
+        </form>
       </div>
 
       <div class="footer-bottom">
         <p class="footer-meta">
-          <strong>Gurugubelli Kalyan Srinivas</strong> &middot; Machine Learning &middot; November to December 2026
+          <strong>Reskilll</strong> &middot; Internship Information &amp; Verification Portal
         </p>
         <div class="footer-links">
-          <a href="#overview">Overview</a>
-          <a href="#details">Details</a>
-          <a href="#certificate">Certificate</a>
+          <a href="#domains">Domains</a>
+          <a href="#periods">Periods</a>
+          <a href="#apply">How to Apply</a>
+          <a href="verify.html">Verify</a>
           <a href="#top">Back to Top &uarr;</a>
         </div>
       </div>
